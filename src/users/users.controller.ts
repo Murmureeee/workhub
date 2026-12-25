@@ -1,8 +1,8 @@
 import { Body, Controller, Get, Param, Post } from "@nestjs/common";
-import { UsersService } from "./user.service.js";
-import { type CreateUserDto, CreateUserSchema } from "./user.schema.js";
+import { UsersService } from "./users.service.js";
+import { type CreateUserDto, CreateUserSchema } from "./users.schema.js";
 
-@Controller('users')
+@Controller('api/users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) { }
 
@@ -13,7 +13,7 @@ export class UsersController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.usersService.findById(id) ?? { message: `找不到编号为 ${id} 的用户` }
+    return this.usersService.findOneOrThrow(id)
   }
 
   @Post()

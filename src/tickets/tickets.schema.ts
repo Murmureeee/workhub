@@ -11,11 +11,12 @@ export const CreateTicketSchema = z.object({
   description: z.string().trim().max(500, '描述最多 500 个字符').default(''),
   priority: TicketPrioritySchema.default('medium'),
   assigneeId: z.string().trim().min(1).optional(),
+  projectId: z.string().trim().min(1).optional(),
 })
 
 export const UpdateTicketSchema = z.object({
   title: z.string().trim().min(2, '标题至少 2 个字符').max(100).optional(),
-  description: z.string().trim().max(500, '描述最多 500 个字符').default(''),
+  description: z.string().trim().max(500, '描述最多 500 个字符').optional(),
   priority: TicketPrioritySchema.optional(),
   status: TicketStatusSchema.optional(),
 })
@@ -45,4 +46,5 @@ export interface Ticket {
   status: TicketStatus
   assigneeId: string | null
   createdAt: string
+  projectId: string | null
 }
